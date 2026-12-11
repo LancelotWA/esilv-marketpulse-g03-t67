@@ -19,6 +19,36 @@
 
 > Acquire market data from several provider stages, normalize it to one canonical contract, compare one instrument with its benchmark, then expose the same application result through the terminal and a Dash dashboard.
 
+## Team G03-T67 release
+
+This repository is the MarketPulse release of team G03-T67 (members in [TEAM.md](TEAM.md)).
+
+```text
+Instrument : AAPL - Apple Inc.
+Benchmark  : SP500 - S&P 500
+Lookback   : 1 month
+Interval   : Daily
+Provider   : Bloomberg stage - APPROVED_SAMPLE
+```
+
+The final run uses the Bloomberg stage in `APPROVED_SAMPLE` mode: the provider reads the instructor sample `data/sample/bloomberg_reference_sample.json`. It is not a live Bloomberg connection. Yahoo Finance (`yfinance`) and the local CSV remain available by changing `PROVIDER` in `src/main.py`.
+
+Install and run from the repository root (tested with Python 3.12):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/main.py
+python src/dashboard.py
+```
+
+The dashboard is served on http://127.0.0.1:8050.
+
+Environment: no Bloomberg terminal or credential is needed for the final mode. Network access is needed for `pip install`, and for the Yahoo provider only if it is selected.
+
+Evidence of each student is stored under `evidence/`, by TD and by checkpoint (`evidence/checkpoint-c/<github-username>/` for the final release).
+
 ### ⚡ Languages and Tools
 
 <p align="center">
